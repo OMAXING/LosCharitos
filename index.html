@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Carniceria Los Charitos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-top">
+          <span class="brand-mark">LC</span>
+        </div>
+
+        <nav class="nav-tabs" aria-label="Secciones">
+          <button class="nav-tab active" data-view="nueva-venta" aria-label="Nueva venta">
+            <span class="nav-icon">+</span>
+            <span class="nav-label">Nueva venta</span>
+          </button>
+          <button class="nav-tab" data-view="ventas" aria-label="Ventas">
+            <span class="nav-icon">≡</span>
+            <span class="nav-label">Ventas</span>
+          </button>
+          <section class="sidebar-panel">
+            <span class="panel-label">Resumen rapido</span>
+            <div class="metric-grid">
+              <article class="metric-card">
+                <span>Ventas cargadas</span>
+                <strong id="sales-count">0</strong>
+              </article>
+              <article class="metric-card">
+                <span>Total vendido</span>
+                <strong id="sales-total">$0</strong>
+              </article>
+            </div>
+          </section>
+        </nav>
+      </aside>
+
+      <main class="main-content">
+        <section class="main-brand">
+          <p class="eyebrow">Panel de ventas</p>
+          <h1>Carniceria Los Charitos</h1>
+        </section>
+
+        <section class="view active" id="view-nueva-venta">
+          <header class="hero-card">
+            <div>
+              <p class="eyebrow">Operacion del mostrador</p>
+              <h2>Cargar venta</h2>
+              <p>
+                Elegi el corte, ingresá kilos y agregalo a la venta. El precio se completa
+                solo para que el flujo sea rapido.
+              </p>
+            </div>
+            <div class="hero-badge">
+              <span>Fecha</span>
+              <strong id="today-date"></strong>
+            </div>
+          </header>
+
+          <section class="workspace-grid">
+            <div class="card">
+              <div class="card-title-row">
+                <div>
+                  <p class="section-kicker">Paso 1</p>
+                  <h3>Agregar corte</h3>
+                </div>
+                <button class="ghost-button" id="reset-item-form" type="button">
+                  Limpiar
+                </button>
+              </div>
+
+              <form id="item-form" class="item-form">
+                <label>
+                  Corte
+                  <div class="combo-box" id="cut-combo">
+                    <input
+                      id="cut-input"
+                      type="text"
+                      placeholder="Buscar corte..."
+                      autocomplete="off"
+                      required
+                    />
+                    <button
+                      class="combo-toggle"
+                      id="cut-toggle"
+                      type="button"
+                      aria-label="Mostrar cortes"
+                    >
+                      ▾
+                    </button>
+                    <div class="combo-menu" id="cut-menu"></div>
+                  </div>
+                </label>
+
+                <label>
+                  Precio por kilo
+                  <div class="price-input">
+                    <span>$</span>
+                    <input id="price-input" type="number" min="0" step="1" required />
+                  </div>
+                </label>
+
+                <label>
+                  Cantidad (kg)
+                  <input
+                    id="quantity-input"
+                    type="number"
+                    min="0.1"
+                    step="0.1"
+                    value="1"
+                    required
+                  />
+                </label>
+
+                <div class="item-preview">
+                  <span>Subtotal del corte</span>
+                  <strong id="item-subtotal">$0</strong>
+                </div>
+
+                <button class="primary-button" type="submit">Agregar a la venta</button>
+              </form>
+            </div>
+
+            <div class="card sale-card">
+              <div class="card-title-row">
+                <div>
+                  <p class="section-kicker">Paso 2</p>
+                  <h3>Confirmar venta</h3>
+                </div>
+              </div>
+
+              <form id="sale-form" class="sale-form">
+                <label>
+                  Fecha
+                  <input id="sale-date" type="date" required />
+                </label>
+
+                <label>
+                  Forma de pago
+                  <div class="payment-toggle" id="payment-method" role="group" aria-label="Forma de pago">
+                    <button class="payment-option active" type="button" data-payment="Efectivo">
+                      Efectivo
+                    </button>
+                    <button class="payment-option" type="button" data-payment="Tarjeta">
+                      Tarjeta
+                    </button>
+                    <button class="payment-option" type="button" data-payment="Transferencia">
+                      Transferencia
+                    </button>
+                  </div>
+                </label>
+              </form>
+
+              <div class="sale-lines" id="sale-lines"></div>
+
+              <div class="sale-summary">
+                <div>
+                  <span>Total</span>
+                  <strong id="sale-total">$0</strong>
+                </div>
+                <button class="primary-button wide" id="complete-sale" type="button">
+                  Registrar venta
+                </button>
+              </div>
+            </div>
+          </section>
+        </section>
+
+        <section class="view" id="view-ventas">
+          <header class="hero-card alt">
+            <div>
+              <p class="eyebrow">Historial</p>
+              <h2>Ventas registradas</h2>
+              <p>
+                Vista rapida de todas las operaciones para revisar fecha, forma de pago y
+                detalle de cortes.
+              </p>
+            </div>
+            <button class="ghost-button" id="clear-sales" type="button">
+              Borrar demo
+            </button>
+          </header>
+
+          <div class="sales-list" id="sales-list"></div>
+        </section>
+      </main>
+    </div>
+
+    <template id="line-item-template">
+      <article class="line-item">
+        <div>
+          <strong class="line-cut"></strong>
+          <p class="line-meta"></p>
+        </div>
+        <div class="line-price"></div>
+      </article>
+    </template>
+
+    <template id="sale-card-template">
+      <article class="history-card">
+        <div class="history-top">
+          <div>
+            <p class="history-date"></p>
+            <h3 class="history-total"></h3>
+          </div>
+          <span class="history-payment"></span>
+        </div>
+        <div class="history-items"></div>
+      </article>
+    </template>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
